@@ -86,11 +86,11 @@ function ril(){
    ["phishcatcher","PhishCatcher","Simulasi halaman phish"]].forEach(function(t){
     var f=E("figure",{"class":"bc-frame"});
     f.innerHTML='<div class="bc-chrome"><i></i><i></i><i></i><span class="bc-url">'+BASE+t[0]+'/</span></div>'
-      +'<iframe src="'+BASE+t[0]+'/" loading="lazy" title="'+t[1]+'" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>'
+      +'<iframe src="'+BASE+t[0]+'/" loading="lazy" title="'+t[1]+'" sandbox="allow-scripts allow-same-origin allow-forms allow-modals allow-popups"></iframe>'
       +'<figcaption><span><b>'+t[1]+'</b> — '+t[2]+'</span><a href="'+BASE+t[0]+'/">BUKA</a></figcaption>';
     box.appendChild(f);
   });
-  anchor.closest("section").insertAdjacentElement("afterend",sec);
+  anchor.insertAdjacentElement("afterend",sec);
 
   var tr=E("div",{"class":"bc-trust"});
   [["TLS","aktif","ok"],["Header","terpasang","ok"],["Garansi","30 hari",""],["NDA","tersedia",""]].forEach(function(t){
@@ -118,7 +118,7 @@ function calc(){
    +'<div class="bc-sub" id="bc-sub">belum ada lingkup</div><div class="bc-range" id="bc-rng"></div>'
    +'<a class="btn solid" id="bc-wa" href="'+WA+'" target="_blank" rel="noopener">Kirim sebagai brief</a>'
    +'<button class="btn ghost" id="bc-cp">Salin rincian</button></div></div></div>';
-  host.closest("section").insertAdjacentElement("afterend",sec);
+  host.insertAdjacentElement("afterend",sec);
   var svc=$("#bc-svc",sec);
   Object.keys(PR).forEach(function(k){svc.appendChild(E("button",{"data-k":k},LB[k]))});
   var picked={};
@@ -383,9 +383,14 @@ function palette(){
   p.addEventListener("click",function(e){if(e.target===p)p.classList.remove("on")});
   D.addEventListener("keydown",function(e){
     var tag=(e.target.tagName||"").toLowerCase(),typing=/input|textarea|select/.test(tag);
-    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();p.classList.toggle("on");if(p.classList.contains("on"))q.focus()}
-    else if(e.key==="/"&&!typing){e.preventDefault();p.classList.add("on");q.focus()}
-  });
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){
+      e.preventDefault();e.stopPropagation();
+      p.classList.toggle("on");if(p.classList.contains("on"))q.focus();
+    } else if(e.key==="/"&&!typing){
+      e.preventDefault();e.stopPropagation();
+      p.classList.add("on");q.focus();
+    }
+  },true);
   p.classList.add("on");q.focus();
 }
 
