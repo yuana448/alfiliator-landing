@@ -31,6 +31,10 @@ for path in PAGES:
     slug = path.strip("/")
     prefix = "../" * (1 if slug else 0)
     h = BUILT[path]
+    h = re.sub(r'<link rel="stylesheet" href="[^"]*boost\.css">\n?', "", h)
+    h = re.sub(r'<script src="[^"]*boost\.js" defer></script>\n?', "", h)
+    h = h.replace("</head>", '<link rel="stylesheet" href="' + prefix + 'boost.css">\n</head>', 1)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost.js" defer></script>\n</body>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',
                lambda m: 'href="' + prefix + (m.group(1) + "/" if m.group(1) else "./") + '"', h)
     for f in ("favicon.svg", "icon.svg", "manifest.webmanifest", "index.json"):
