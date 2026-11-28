@@ -230,22 +230,23 @@ function dock(){
     {t:"Membaca anggaran tanpa tertipu",q:[["Tanda RAB tidak sehat?",["Tanpa rincian item","Ada tanggal","Ada batas revisi"],0],["Revisi wajar untuk paket bisnis?",["2 kali","Tak terbatas","Nol"],0]]},
     {t:"Dasar keamanan untuk pemilik usaha",q:[["Header wajib pada situs transaksi?",["CSP dan HSTS","Warna kontras","Font kustom"],0],["Sandi admin sebaiknya?",["Dikelola pengelola sandi","Dibagi tim","Ditulis di grup"],0]]}
   ];
-  var score=+(L.getItem("alf.quiz")||0);
+  var done=new Set(JSON.parse(L.getItem("alf.quizset")||"[]"));
   function acad(){
-    var h='<p class="bc-note">Skor tersimpan: <b id="bc-sc">'+score+'</b> / 6. Benar semua membuka sertifikat.</p>';
+    var h='<p class="bc-note">Skor tersimpan: <b id="bc-sc">'+done.size+'</b> / 6 soal benar. Semua benar membuka sertifikat.</p>';
     LES.forEach(function(l,li){h+='<div class="bc-q"><p><b>'+(li+1)+'. '+l.t+'</b></p>';
       l.q.forEach(function(q,qi){h+='<div data-q="'+li+qi+'"><p style="font-size:12px;margin:9px 0 6px">'+q[0]+'</p>';
         q[1].forEach(function(o,oi){h+='<button data-ok="'+(oi===q[2])+'">'+o+'</button>'})});
       h+='</div>'});
-    h+='<input class="bc-inp" id="bc-nm" placeholder="Nama untuk sertifikat" style="margin-top:14px"><button class="btn solid" id="bc-certb">Buat sertifikat</button><div id="bc-cw"></div>';
+    h+='<input class="bc-inp" id="bc-nm" placeholder="Nama untuk sertifikat" style="margin-top:14px"><button class="btn solid" id="bc-certb">Buat sertifikat</button> <button class="btn ghost" id="bc-reset">Ulangi</button><div id="bc-cw"></div>';
     ac.innerHTML='<h4>Akademi</h4>'+h;
     $$(".bc-q button",ac).forEach(function(b){b.onclick=function(){
       if(b.parentElement.dataset.done)return; b.parentElement.dataset.done="1";
       var ok=b.dataset.ok==="true"; b.classList.add(ok?"ok":"no");
-      if(ok){score=Math.min(6,score+1);L.setItem("alf.quiz",score);$("#bc-sc",ac).textContent=score}}});
+      if(ok){var kk=b.parentElement.dataset.q;if(!done.has(kk)){done.add(kk);L.setItem("alf.quizset",JSON.stringify([].concat(Array.from(done))));$("#bc-sc",ac).textContent=done.size}}}});
+    $("#bc-reset",ac).onclick=function(){done.clear();L.removeItem("alf.quizset");acad()};
     $("#bc-certb",ac).onclick=function(){
       var nm=$("#bc-nm",ac).value.trim()||"Peserta";
-      if(score<6){$("#bc-cw",ac).innerHTML='<p class="bc-note">Masih '+score+'/6. Selesaikan semua soal dulu.</p>';return}
+      if(done.size<6){$("#bc-cw",ac).innerHTML='<p class="bc-note">Masih '+done.size+'/6. Selesaikan semua soal dulu.</p>';return}
       var cv=D.createElement("canvas");cv.width=1000;cv.height=680;var c=cv.getContext("2d");
       c.fillStyle="#0a0a10";c.fillRect(0,0,1000,680);
       c.strokeStyle="#d4af7a";c.lineWidth=4;c.strokeRect(30,30,940,620);
@@ -421,8 +422,8 @@ function boot(){
   try{counters()}catch(e){}
   try{cards()}catch(e){}
   try{dock()}catch(e){}
-  try{ril()}catch(e){}
   try{calc()}catch(e){}
+  try{ril()}catch(e){}
   try{crumb()}catch(e){}
   try{pwa()}catch(e){}
 }

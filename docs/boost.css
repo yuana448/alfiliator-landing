@@ -120,3 +120,14 @@ html.bc-ghost img{pointer-events:none}
 
 @media print{#bc-dock,#bc-sheet,#bc-pal{display:none!important}}
 @media(prefers-reduced-motion:reduce){.bc-net{display:none}}
+
+@media(max-width:560px){
+  #bc-dock{left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom));
+    transform:translateX(-50%);flex-direction:row;padding:5px;
+    background:rgba(8,8,13,.82);backdrop-filter:blur(14px);
+    border:1px solid var(--line2);border-radius:14px}
+  #bc-dock .b:hover{transform:translateY(-2px)}
+  #bc-dock .b{width:38px;height:38px;border:0;background:none;border-radius:10px}
+  #bc-dock .b.on{background:var(--gold);color:#0a0a0e}
+  body{padding-bottom:64px}
+}
