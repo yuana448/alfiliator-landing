@@ -131,3 +131,8 @@ html.bc-ghost img{pointer-events:none}
   #bc-dock .b.on{background:var(--gold);color:#0a0a0e}
   body{padding-bottom:64px}
 }
+#bc-sheet{visibility:hidden;transition:transform .38s var(--ease),visibility .38s}
+#bc-sheet.on{visibility:visible}
+html.bc-frame body{padding-bottom:0}
+html.bc-frame #bc-dock{display:none}
+.bc-q button{opacity:1;transition:opacity .2s}

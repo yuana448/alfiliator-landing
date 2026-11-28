@@ -235,7 +235,9 @@ function dock(){
     var h='<p class="bc-note">Skor tersimpan: <b id="bc-sc">'+done.size+'</b> / 6 soal benar. Semua benar membuka sertifikat.</p>';
     LES.forEach(function(l,li){h+='<div class="bc-q"><p><b>'+(li+1)+'. '+l.t+'</b></p>';
       l.q.forEach(function(q,qi){h+='<div data-q="'+li+qi+'"><p style="font-size:12px;margin:9px 0 6px">'+q[0]+'</p>';
-        q[1].forEach(function(o,oi){h+='<button data-ok="'+(oi===q[2])+'">'+o+'</button>'})});
+        var oo=q[1].map(function(o,i){return{o:o,ok:i===q[2]}});
+        for(var z=oo.length-1;z>0;z--){var y=Math.floor(Math.random()*(z+1)),t2=oo[z];oo[z]=oo[y];oo[y]=t2}
+        oo.forEach(function(op){h+='<button data-ok="'+op.ok+'">'+op.o+'</button>'})});
       h+='</div>'});
     h+='<input class="bc-inp" id="bc-nm" placeholder="Nama untuk sertifikat" style="margin-top:14px"><button class="btn solid" id="bc-certb">Buat sertifikat</button> <button class="btn ghost" id="bc-reset">Ulangi</button><div id="bc-cw"></div>';
     ac.innerHTML='<h4>Akademi</h4>'+h;
@@ -411,21 +413,23 @@ function pwa(){
   var def=null;
   addEventListener("beforeinstallprompt",function(e){e.preventDefault();def=e});
   var b=$("#bc-dock .b[data-go=home]");
-  setInterval(function(){
+  var iv=setInterval(function(){
     if(def&&!$("#bc-inst")&&b){var x=E("button",{"class":"b",id:"bc-inst","aria-label":"Pasang aplikasi"},'<i class="fas fa-download"></i>');
-      x.onclick=function(){def.prompt();def=null;x.remove()};$("#bc-dock").appendChild(x)}
+      x.onclick=function(){def.prompt();def=null;x.remove();clearInterval(iv)};$("#bc-dock").appendChild(x)}
   },2500);
 }
 
 function boot(){
+  var inFrame=window.self!==window.top;
+  if(inFrame)R.classList.add("bc-frame");
   try{net()}catch(e){}
   try{counters()}catch(e){}
   try{cards()}catch(e){}
-  try{dock()}catch(e){}
+  if(!inFrame){try{dock()}catch(e){}}
   try{calc()}catch(e){}
   try{ril()}catch(e){}
   try{crumb()}catch(e){}
-  try{pwa()}catch(e){}
+  if(!inFrame){try{pwa()}catch(e){}}
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 })();
