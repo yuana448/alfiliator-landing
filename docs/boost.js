@@ -185,7 +185,7 @@ function dock(){
 
   /* 8 monitor */
   var m=sec("mon","Monitor langsung");
-  m.innerHTML+='<div class="bc-mini" id="bc-mm"></div><canvas id="bc-spark" height="60" style="width:100%;height:60px;border:1px solid var(--line2);border-radius:8px"></canvas>'
+  m.innerHTML+='<div style="margin-bottom:8px"><span class="bc-live"><i></i>LIVE</span></div><div class="bc-mini" id="bc-mm"></div><canvas id="bc-spark" height="60" style="width:100%;height:60px;border:1px solid var(--line2);border-radius:8px"></canvas>'
    +'<p class="bc-note">Angka diambil dari peramban ini: navigasi, heap, dan bingkai per detik. Bukan data palsu.</p>';
   var mm=$("#bc-mm",m);
   [["fps","FPS"],["heap","Heap MB"],["dom","Node DOM"],["load","Muat ms"]].forEach(function(x){
@@ -427,14 +427,76 @@ function pwa(){
   },2500);
 }
 
+
+function stats(){
+  var st=$(".stats"); if(!st)return;
+  st.innerHTML='<div class="stat"><b data-c="150" data-s="+">0</b><span>Proyek Selesai</span></div>'
+   +'<div class="stat"><b data-c="99" data-s=".9%">0</b><span>Uptime</span></div>'
+   +'<div class="stat"><b>24/7</b><span>Support</span></div>'
+   +'<div class="stat"><b data-c="30" data-s=" hari">0</b><span>Garansi Bug</span></div>';
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    $$("b[data-c]",st).forEach(function(b){
+      if(b.dataset.go)return; b.dataset.go="1";
+      var end=+b.dataset.c,suf=b.dataset.s||"",t0=null;
+      (function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1500);
+        var ez=p===1?1:1-Math.pow(2,-10*p);
+        b.textContent=Math.round(end*ez)+suf;
+        if(p<1)requestAnimationFrame(step);else b.textContent=end+suf})(performance.now());
+    });
+    io.disconnect();
+  })},{threshold:.3});
+  io.observe(st);
+}
+
+function cost(){
+  var host=$(".hero"); if(!host||$("#bc-calc-sec"))return;
+  var sec=E("section"); sec.id="bc-calc-sec";
+  sec.innerHTML='<div class="wrap"><div class="kick">Anggaran</div><h2>Geser, angkanya ikut.</h2>'
+   +'<div class="hr"></div><div class="bc-calc"><div class="pane">'
+   +'<label class="bc-lab" for="bc-f">Jumlah fitur <b id="bc-fv">0</b></label>'
+   +'<input class="range" type="range" id="bc-f" min="0" max="30" value="0">'
+   +'<label class="bc-lab" for="bc-h" style="margin-top:18px">Jumlah halaman <b id="bc-hv">1</b></label>'
+   +'<input class="range" type="range" id="bc-h" min="1" max="60" value="1">'
+   +'<div class="bc-lab" style="margin-top:18px"><span>Tenggat</span></div>'
+   +'<div class="bc-pick" id="bc-urg"><button data-v="1" aria-pressed="true">Normal</button>'
+   +'<button data-v="1.3">Cepat</button></div></div>'
+   +'<div class="pane bc-out"><div class="bc-lab"><span>Estimasi</span></div>'
+   +'<div class="bc-total" id="bc-tot">Rp 2.150.000</div>'
+   +'<div class="bc-sub">Base 2jt + fitur x 500rb + halaman x 150rb</div>'
+   +'<a class="btn solid" id="bc-wa" href="'+WA+'" target="_blank" rel="noopener">Kirim sebagai brief</a></div></div></div>';
+  host.insertAdjacentElement("afterend",sec);
+  var f=$("#bc-f",sec),h=$("#bc-h",sec),tot=$("#bc-tot",sec),wa=$("#bc-wa",sec),cur=0,raf=0;
+  function target(){
+    var u=+($("#bc-urg button[aria-pressed=true]",sec)||{dataset:{v:1}}).dataset.v;
+    return (2000000+(+f.value)*500000+(+h.value)*150000)*u;
+  }
+  function up(to){
+    var from=cur,t0=null;cancelAnimationFrame(raf);
+    (function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/320),e=1-Math.pow(1-p,3);
+      cur=from+(to-from)*e;tot.textContent=money(Math.round(cur));
+      if(p<1)raf=requestAnimationFrame(step);else cur=to})(performance.now());
+  }
+  function paint(){
+    $("#bc-fv",sec).textContent=f.value;$("#bc-hv",sec).textContent=h.value;
+    var t=target();up(t);
+    wa.href=WA+"?text="+encodeURIComponent("Halo ALFILIATOR, estimasi saya "+money(t)+" ("+f.value+" fitur, "+h.value+" halaman)");
+  }
+  f.addEventListener("input",paint);h.addEventListener("input",paint);
+  $("#bc-urg",sec).addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;
+    $$("#bc-urg button",sec).forEach(function(x){x.setAttribute("aria-pressed",String(x===b))});paint()});
+  paint();
+}
+
 function boot(){
   var inFrame=window.self!==window.top;
+  var ct=$(".ncta"); if(ct) ct.textContent="Start Project";
   if(inFrame)R.classList.add("bc-frame");
   try{net()}catch(e){}
-  try{counters()}catch(e){}
+  try{stats()}catch(e){}
   try{cards()}catch(e){}
   if(!inFrame){try{dock()}catch(e){}}
-  try{calc()}catch(e){}
+  try{cost()}catch(e){}
   try{ril()}catch(e){}
   try{crumb()}catch(e){}
   if(!inFrame){try{pwa()}catch(e){}}
