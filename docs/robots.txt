@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /health/
-Disallow: /index.json
-Sitemap: https://yuana448.github.io/alfiliator-landing/sitemap.xml

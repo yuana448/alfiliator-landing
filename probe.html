@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Probe</title>
+<style>body{background:#0a0a10;color:#f4f1ea;font:13px monospace;padding:18px}
+.ok{color:#3fdb9a}.no{color:#f0685f}pre{white-space:pre-wrap;font-size:12px}</style></head>
+<body><h3>Probe boost.js</h3><pre id="o">memuat…</pre>
+<script>
+var o=document.getElementById("o");
+window.onerror=function(m,s,l,c){o.textContent="GALAT:\n"+m+" @ "+l+":"+c;o.className="no"};
+setTimeout(function(){
+  var r=[["data-boost",document.documentElement.hasAttribute("data-boost")],
+         ["dock",!!document.getElementById("bc-dock")],
+         ["sheet",!!document.getElementById("bc-sheet")],
+         ["css",!!getComputedStyle(document.documentElement).getPropertyValue("--bcr").trim()]];
+  o.textContent=r.map(function(x){return (x[1]?"OK    ":"GAGAL ")+x[0]}).join("\n");
+  o.className=r.every(function(x){return x[1]})?"ok":"no";
+},1200);
+</script>
+<script src="boost.js" defer></script></body></html>

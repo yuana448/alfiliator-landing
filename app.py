@@ -856,7 +856,6 @@ JS = r"""
 })();
 """
 
-EXTRA_CSS += r'''
 #neural{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
   mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%);
   -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%)}
@@ -1436,6 +1435,7 @@ html[data-efek="partikel"] .fxdot{position:absolute;width:3px;height:3px;border-
   html[data-efek="radar"] #fx::before,html[data-efek="terminal"] #fx::after,.fxdot{animation:none}
 }
 '''
+EXTRA_CSS += r'''
 HEADBOOT = r"""
 (function(){var R=document.documentElement,L=localStorage;
  R.setAttribute('data-theme',L.getItem('alf.theme')||'emas');
