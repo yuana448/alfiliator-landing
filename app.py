@@ -856,47 +856,6 @@ JS = r"""
 })();
 """
 
-#neural{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%);
-  -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 78%)}
-html[data-efek="mati"] #neural{opacity:.35}
-'''
-JS += r"""
-(function(){
-  var hero=document.querySelector('.hero'); if(!hero) return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches) return;
-  var cv=document.createElement('canvas'); cv.id='neural'; hero.appendChild(cv);
-  var c=cv.getContext('2d'), W=0, H=0, N=[], raf=0, run=true;
-  function size(){
-    var r=hero.getBoundingClientRect(); W=cv.width=r.width; H=cv.height=r.height;
-    var n=Math.min(46, Math.max(16, Math.round(W/26)));
-    N=[]; for(var i=0;i<n;i++) N.push({x:Math.random()*W, y:Math.random()*H,
-      vx:(Math.random()-.5)*.22, vy:(Math.random()-.5)*.22});
-  }
-  size(); addEventListener('resize', size);
-  document.addEventListener('visibilitychange', function(){
-    run=!document.hidden; if(run) loop();
-  });
-  function loop(){
-    if(!run) return;
-    c.clearRect(0,0,W,H);
-    for(var i=0;i<N.length;i++){
-      var a=N[i]; a.x+=a.vx; a.y+=a.vy;
-      if(a.x<0||a.x>W) a.vx*=-1; if(a.y<0||a.y>H) a.vy*=-1;
-      for(var j=i+1;j<N.length;j++){
-        var b=N[j], dx=a.x-b.x, dy=a.y-b.y, d=Math.hypot(dx,dy);
-        if(d<118){ c.strokeStyle='rgba(212,175,122,'+(0.16*(1-d/118)).toFixed(3)+')';
-          c.beginPath(); c.moveTo(a.x,a.y); c.lineTo(b.x,b.y); c.stroke(); }
-      }
-      c.fillStyle='rgba(240,217,176,.7)';
-      c.beginPath(); c.arc(a.x,a.y,1.5,0,6.284); c.fill();
-    }
-    raf=requestAnimationFrame(loop);
-  }
-  loop();
-})();
-"""
-
 EXTRA_CSS = r"""
 .skip{position:absolute;left:-9999px;top:0;z-index:99;padding:12px 18px;background:var(--gold);color:#0a0a0e;font-size:12px}
 .skip:focus{left:8px;top:8px}
@@ -1435,7 +1394,6 @@ html[data-efek="partikel"] .fxdot{position:absolute;width:3px;height:3px;border-
   html[data-efek="radar"] #fx::before,html[data-efek="terminal"] #fx::after,.fxdot{animation:none}
 }
 '''
-EXTRA_CSS += r'''
 HEADBOOT = r"""
 (function(){var R=document.documentElement,L=localStorage;
  R.setAttribute('data-theme',L.getItem('alf.theme')||'emas');
@@ -1817,57 +1775,6 @@ B["/"] = """
     <div class="cell"><div class="ic"><i class="fas fa-key"></i></div><h3>Tanpa penguncian</h3><p>Source code dan kredensial diserahkan penuh setelah pelunasan.</p></div>
   </div>
 </div></section>
-<section><div class="wrap" id="rilstrip">
-  <div class="kick rv">Coba langsung</div>
-  <h2 class="rv">Alat yang jalan di sini, sekarang</h2><div class="hr rv"></div>
-  <div class="grid rv">
-    <div class="cell"><div class="ic"><i class="fas fa-shield-halved"></i></div>
-      <h3>Uji URL</h3><p id="r1" style="font-family:'JetBrains Mono',monospace;color:var(--gold2)">&mdash;</p>
-      <input id="ru" class="lab-input" placeholder="tempel URL" style="margin-top:8px">
-      <p style="margin-top:8px"><a href="/securescan" class="from">SecureScan lengkap &rarr;</a></p></div>
-    <div class="cell"><div class="ic"><i class="fas fa-key"></i></div>
-      <h3>Kekuatan sandi</h3><p id="r2" style="font-family:'JetBrains Mono',monospace;color:var(--gold2)">&mdash;</p>
-      <input id="rp2" class="lab-input" placeholder="ketik sandi" style="margin-top:8px">
-      <p style="margin-top:8px"><a href="/passguard" class="from">PassGuard lengkap &rarr;</a></p></div>
-    <div class="cell"><div class="ic"><i class="fas fa-wifi"></i></div>
-      <h3>IP lokal</h3><p id="r3" style="font-family:'JetBrains Mono',monospace;color:var(--gold2)">&mdash;</p>
-      <button id="rb" class="btn ghost" type="button" style="margin-top:8px">Deteksi</button>
-      <p style="margin-top:8px"><a href="/netguard" class="from">NetGuard lengkap &rarr;</a></p></div>
-  </div>
-</div></section>
-<script nonce="__NONCE__">
-(function(){
-  var u=document.getElementById('ru'), o1=document.getElementById('r1');
-  u.addEventListener('input', function(){
-    var v=u.value.trim(); if(!v){ o1.textContent='\u2014'; return; }
-    var sc=100, h='';
-    try{ h=new URL(/^[a-z]+:\/\//i.test(v)?v:'https://'+v).hostname; }catch(e){ o1.textContent='tidak sah'; return; }
-    if(!/^https:/i.test(v)) sc-=25;
-    if(/\d+\.\d+\.\d+\.\d+$/.test(h)) sc-=15;
-    if(/-/.test(h)) sc-=8;
-    if(/\.(xyz|top|click|tk|ml)$/i.test(h)) sc-=15;
-    o1.textContent=Math.max(0,sc)+' / 100';
-  });
-  var w=document.getElementById('rp2'), o2=document.getElementById('r2');
-  w.addEventListener('input', function(){
-    var v=w.value, c=0;
-    if(v.length>=12) c++; if(v.length>=16) c++; if(/[A-Z]/.test(v)) c++;
-    if(/[0-9]/.test(v)) c++; if(/[^A-Za-z0-9]/.test(v)) c++;
-    o2.textContent=v?['lemah','lemah','sedang','kuat','sangat kuat','sangat kuat'][c]:'\u2014';
-  });
-  document.getElementById('rb').onclick=function(){
-    var o3=document.getElementById('r3');
-    if(!window.RTCPeerConnection){ o3.textContent='tidak didukung'; return; }
-    var pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'}]});
-    pc.createDataChannel('x');
-    pc.onicecandidate=function(e){
-      var m=/(\d{1,3}(?:\.\d{1,3}){3})/.exec(e.candidate?e.candidate.candidate:'');
-      if(m){ o3.textContent=m[1]; pc.close(); }
-    };
-    pc.createOffer().then(function(d){ return pc.setLocalDescription(d); });
-  };
-})();
-</script>
 <section><div class="wrap"><div class="cta rv">
   <div class="kick" style="justify-content:center">Mulai</div>
   <h2>Ceritakan proyek Anda</h2>

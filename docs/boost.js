@@ -242,9 +242,17 @@ function dock(){
     h+='<input class="bc-inp" id="bc-nm" placeholder="Nama untuk sertifikat" style="margin-top:14px"><button class="btn solid" id="bc-certb">Buat sertifikat</button> <button class="btn ghost" id="bc-reset">Ulangi</button><div id="bc-cw"></div>';
     ac.innerHTML='<h4>Akademi</h4>'+h;
     $$(".bc-q button",ac).forEach(function(b){b.onclick=function(){
-      if(b.parentElement.dataset.done)return; b.parentElement.dataset.done="1";
-      var ok=b.dataset.ok==="true"; b.classList.add(ok?"ok":"no");
-      if(ok){var kk=b.parentElement.dataset.q;if(!done.has(kk)){done.add(kk);L.setItem("alf.quizset",JSON.stringify([].concat(Array.from(done))));$("#bc-sc",ac).textContent=done.size}}}});
+      var dv=b.parentElement;
+      if(dv.dataset.ans)return; dv.dataset.ans=b.dataset.ok;
+      $$("button",dv).forEach(function(x){x.style.opacity=x===b?"1":".45"});
+      if(!$$(".bc-q",ac).every(function(x){return x.dataset.ans}))return;
+      $$(".bc-q",ac).forEach(function(x){
+        $$("button",x).forEach(function(x2){x2.style.opacity="1";
+          if(x2.dataset.ok==="true")x2.classList.add("ok");
+          else if(x2.dataset.ans==="true")x2.classList.add("no")});
+        if(x.dataset.ans==="true"){var kk=x.dataset.q;
+          if(!done.has(kk)){done.add(kk);L.setItem("alf.quizset",JSON.stringify(Array.from(done)));$("#bc-sc",ac).textContent=done.size}}
+      }}}});
     $("#bc-reset",ac).onclick=function(){done.clear();L.removeItem("alf.quizset");acad()};
     $("#bc-certb",ac).onclick=function(){
       var nm=$("#bc-nm",ac).value.trim()||"Peserta";
