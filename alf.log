@@ -1,8 +1,1 @@
 nohup: ignoring input
-/data/data/com.termux/files/home/alfiliator-landing/app.py:1844: SyntaxWarning: "\/" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\/"? A raw string is also an option.
-  try{ h=new URL(/^[a-z]+:\/\//i.test(v)?v:'https://'+v).hostname; }catch(e){ o1.textContent='tidak sah'; return; }
-Traceback (most recent call last):
-  File "/data/data/com.termux/files/home/alfiliator-landing/app.py", line 859, in <module>
-    EXTRA_CSS += r'''
-    ^^^^^^^^^
-NameError: name 'EXTRA_CSS' is not defined
