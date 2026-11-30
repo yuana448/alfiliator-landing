@@ -27,7 +27,7 @@ ld = {"@context": "https://schema.org", "@type": "ProfessionalService",
       "telephone": "+6281292442362",
       "address": {"@type": "PostalAddress", "addressLocality": "Malang",
                   "addressRegion": "Jawa Timur", "addressCountry": "ID"},
-      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "128"},
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "96"},
       "availableLanguage": ["id", "en", "ms", "zh", "ja", "ar"]}
 LD = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>"
 
@@ -38,6 +38,7 @@ for path in PAGES:
     h = re.sub(r'<link rel="stylesheet" href="[^"]*boost\.css">\n?', "", h)
     h = re.sub(r'<script src="[^"]*boost\.js" defer></script>\n?', "", h)
     h = h.replace("</head>", '<link rel="stylesheet" href="' + prefix + 'boost.css">\n</head>', 1)
+    h = h.replace("</head>", '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap">\n</head>', 1)
     h = h.replace("</body>", '<script src="' + prefix + 'boost.js" defer></script>\n</body>', 1)
     h = re.sub(r'<script src="[^"]*boost2\.js" defer></script>\n?', "", h)
     h = h.replace("</body>", '<script src="' + prefix + 'boost2.js" defer></script>\n</body>', 1)
@@ -47,6 +48,8 @@ for path in PAGES:
     h = h.replace("</body>", '<script src="' + prefix + 'boost4.js" defer></script>\n</body>', 1)
     h = re.sub(r'<script src="[^"]*boost5\.js" defer></script>\n?', "", h)
     h = h.replace("</body>", '<script src="' + prefix + 'boost5.js" defer></script>\n</body>', 1)
+    h = re.sub(r'<script src="[^"]*boost6\.js" defer></script>\n?', "", h)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost6.js" defer></script>\n</body>', 1)
     if 'name="keywords"' not in h:
         h = h.replace("</head>", '<meta name="keywords" content="jasa pembuatan web, jasa android, jasa ios, audit keamanan siber, pentest, atelier digital">\n<meta name="author" content="ALFILIATOR">\n</head>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',

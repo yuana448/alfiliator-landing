@@ -464,7 +464,7 @@ function pwa(){
 
 function stats(){
   var st=$(".stats"); if(!st)return;
-  st.innerHTML='<div class="stat"><b data-c="150" data-s="+">0</b><span>Proyek Selesai</span></div>'
+  st.innerHTML='<div class="stat"><b data-c="128" data-s="+">0</b><span>Proyek Selesai</span></div>'
    +'<div class="stat"><b data-c="99" data-s=".9%">0</b><span>Uptime</span></div>'
    +'<div class="stat"><b>24/7</b><span>Support</span></div>'
    +'<div class="stat"><b data-c="30" data-s=" hari">0</b><span>Garansi Bug</span></div>';

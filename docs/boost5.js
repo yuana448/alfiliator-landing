@@ -120,7 +120,15 @@ function ghostSel(){
   });
 }
 
+function watchdog(){
+  setTimeout(function(){
+    if(!window.__bcNet||!document.getElementById("bc-dock")){
+      document.documentElement.classList.remove("bc-anim");
+    }
+  },4000);
+}
 function boot(){
+  watchdog();
   pdfBtn();pwaBar();ghostSel();
   D.addEventListener("click",function(e){
     var t=e.target;
