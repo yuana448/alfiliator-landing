@@ -238,3 +238,65 @@ html.bc-anim main>section{opacity:0;translate:0 30px;
   transition:opacity .7s cubic-bezier(.16,1,.3,1),translate .7s cubic-bezier(.16,1,.3,1)}
 html.bc-anim main>section.bc-in{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){html.bc-anim main>section{opacity:1;translate:none}}
+
+/* ===== animasi latar & perapian tata ===== */
+.bc-net{display:none}
+#bc-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.85}
+html[data-motion="off"] #bc-bg{opacity:.4}
+
+/* palet neon per tema */
+html[data-theme="emas"]{--gold:#00FF88;--gold2:#7CFFC0}
+html[data-theme="sian"]{--gold:#22E6FF;--gold2:#A8F4FF}
+html[data-theme="violet"]{--gold:#A78BFA;--gold2:#D9CCFF}
+html[data-theme="zamrud"]{--gold:#34FFA0;--gold2:#B4FFD8}
+html[data-theme="rose"]{--gold:#FF6FA8;--gold2:#FFC3DB}
+html[data-theme="mono"]{--gold:#E8E8E8;--gold2:#FFFFFF}
+html[data-theme="indigo"]{--gold:#7C8CFF;--gold2:#C9D0FF}
+html[data-theme="toska"]{--gold:#2FE6D0;--gold2:#A8F2E8}
+html[data-theme="kuning"]{--gold:#FFD84D;--gold2:#FFEBA6}
+html[data-theme="merah"]{--gold:#FF6B5F;--gold2:#FFB3AD}
+html[data-theme="langit"]{--gold:#55BBFF;--gold2:#B6E2FF}
+html[data-theme="limau"]{--gold:#B8FF4D;--gold2:#DCF7B0}
+html[data-theme="magenta"]{--gold:#FF6AE0;--gold2:#FFC2F2}
+html[data-theme="baja"]{--gold:#A9BED4;--gold2:#DBE6F0}
+html[data-theme="senja"]{--gold:#FF9A5C;--gold2:#FFC39A}
+html[data-theme="anggur"]{--gold:#E26A9B;--gold2:#EAA6C1}
+html[data-theme="kertas"]{--bg:#F4F7F5;--panel:#FFFFFF;--panel2:#EAF0EC;--ink:#08120C;
+  --muted:#4C5A53;--dim:#7C8A82;--gold:#0E7A4C;--gold2:#0A5C39;
+  --line:rgba(8,18,12,.16);--line2:rgba(8,18,12,.1);--glow:rgba(14,122,76,.25)}
+html[data-theme="kapur"]{--bg:#EDF3F7;--panel:#FBFDFF;--panel2:#E2EAF1;--ink:#0A1218;
+  --muted:#4E5C66;--dim:#81909B;--gold:#0E6E96;--gold2:#0A5570;
+  --line:rgba(10,18,24,.16);--line2:rgba(10,18,24,.1);--glow:rgba(14,110,150,.25)}
+html[data-theme="kertas"] #bc-bg,html[data-theme="kapur"] #bc-bg{opacity:.5}
+html[data-theme="kertas"] .cell,html[data-theme="kertas"] .room,html[data-theme="kertas"] .plan,
+html[data-theme="kapur"] .cell,html[data-theme="kapur"] .room,html[data-theme="kapur"] .plan{
+  background:#FFFFFF!important;border-color:var(--line2)!important}
+html[data-theme="kertas"] .stat,html[data-theme="kapur"] .stat{background:#FFFFFF!important}
+html[data-theme="kertas"] #bc-sheet,html[data-theme="kapur"] #bc-sheet{background:#FFFFFF}
+
+/* perapian tata */
+.pghead{padding:56px 0 34px}
+main>section:first-of-type{margin-top:0}
+main>section:last-of-type{margin-bottom:0}
+.kick{margin-bottom:14px}
+.hr{margin-bottom:32px}
+.lead{margin-bottom:26px}
+.cell p,.room p{line-height:1.62}
+.grid,.rooms,.plans{gap:14px;background:transparent;border:0}
+.cell,.room,.plan{border:1px solid var(--line2)!important}
+.stats{gap:1px}
+.bc-ril{gap:16px}
+.bc-ops{gap:14px;background:transparent;border:0}
+.bc-card{border:1px solid var(--line2);border-radius:16px}
+.bc-chips{margin:-4px 0 12px}
+.bc-chips button{font-size:10px;padding:5px 10px}
+.bc-cp2{width:100%;margin-top:8px}
+.bc-stat2{float:right;font-family:"JetBrains Mono",monospace;font-size:9px;color:var(--dim)}
+.bc-prog{height:3px;background:var(--line2);border-radius:99px;overflow:hidden;margin:8px 0 4px}
+.bc-prog i{display:block;height:100%;background:var(--gold);transition:width .5s var(--ease)}
+#panel .bc-net-pick{flex-wrap:wrap}
+#panel .bc-net-pick button{flex:0 0 auto;min-width:64px;font-size:10px}
+@media(max-width:760px){
+  .pghead{padding:38px 0 26px}
+  .grid,.rooms,.plans{gap:10px}
+}
