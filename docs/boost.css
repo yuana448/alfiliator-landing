@@ -300,3 +300,13 @@ main>section:last-of-type{margin-bottom:0}
   .pghead{padding:38px 0 26px}
   .grid,.rooms,.plans{gap:10px}
 }
+
+/* kamera: video terlihat, mockup kecil di sudut */
+.bc-3d{height:300px}
+.bc-3d video{opacity:.9}
+.bc-dev{position:absolute;right:14px;bottom:14px;width:92px;height:158px;
+  border-radius:16px;z-index:3;background:rgba(5,8,7,.55);backdrop-filter:blur(3px)}
+.bc-dev::after{font-size:6.5px;letter-spacing:.16em}
+.bc-3d.hide-dev .bc-dev{display:none}
+#panel .pgrp[data-g="wallet"] .note{margin-top:2px}
+.bc-net-pick button{min-width:70px}

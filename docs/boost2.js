@@ -65,6 +65,7 @@ var NET={
       ctx.globalAlpha=.3;ctx.fillText(a.c,a.x,a.y)})}
 };
 var GLYPH="01<>{}[]#$%&*";
+var API={get ctx(){return ctx},get W(){return W},get H(){return H},get P(){return P},get t(){return t},set t(v){t=v}};
 
 function mk(n){P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,
   vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1+Math.random()*1.8,
@@ -76,7 +77,7 @@ function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
 function loop(){
   if(!ctx)return;
   ctx.clearRect(0,0,W,H);
-  (NET[mode]||NET.neural)(gold());
+  (NET[mode]||NET.neural)(gold(),API);
   ctx.globalAlpha=1;
   raf=requestAnimationFrame(loop);
 }
@@ -172,5 +173,8 @@ function boot(){
   var pn=D.getElementById("panel"); if(pn)mo.observe(pn,{childList:true,subtree:true});
   setTimeout(function(){swatches();polish()},2200);
 }
+window.__bcNet=NET;window.__bcNetNames=NAMES;
+window.__bcNetSet=function(m){mode=m;L.setItem("alf.net",m);if(!cv)start();else{P.length=0;size()}};
+window.__bcNetRefresh=picker;
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 })();
