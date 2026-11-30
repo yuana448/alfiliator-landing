@@ -310,3 +310,5 @@ main>section:last-of-type{margin-bottom:0}
 .bc-3d.hide-dev .bc-dev{display:none}
 #panel .pgrp[data-g="wallet"] .note{margin-top:2px}
 .bc-net-pick button{min-width:70px}
+.bc-net-pick{max-height:230px;overflow:auto;padding-right:4px}
+.bc-net-pick button{min-width:78px}

@@ -39,6 +39,8 @@ for path in PAGES:
     h = h.replace("</body>", '<script src="' + prefix + 'boost2.js" defer></script>\n</body>', 1)
     h = re.sub(r'<script src="[^"]*boost3\.js" defer></script>\n?', "", h)
     h = h.replace("</body>", '<script src="' + prefix + 'boost3.js" defer></script>\n</body>', 1)
+    h = re.sub(r'<script src="[^"]*boost4\.js" defer></script>\n?', "", h)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost4.js" defer></script>\n</body>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',
                lambda m: 'href="' + prefix + (m.group(1) + "/" if m.group(1) else "./") + '"', h)
     for f in ("favicon.svg", "icon.svg", "manifest.webmanifest", "index.json"):
