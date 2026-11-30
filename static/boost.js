@@ -488,16 +488,92 @@ function cost(){
   paint();
 }
 
+
+function enter(){
+  var ss=$$("main>section"); if(!ss.length)return;
+  R.classList.add("bc-anim");
+  if(!("IntersectionObserver" in window)){ss.forEach(function(x){x.classList.add("bc-in")});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var i=ss.indexOf(e.target);
+    e.target.style.transitionDelay=(Math.min(i,6)*70)+"ms";
+    e.target.classList.add("bc-in");io.unobserve(e.target);
+  })},{threshold:.08,rootMargin:"0px 0px -60px"});
+  ss.forEach(function(x){io.observe(x)});
+  setTimeout(function(){ss.forEach(function(x){x.classList.add("bc-in")})},2500);
+}
+
+function ops(){
+  var host=$("#bc-ril-sec")||$("#bc-calc-sec")||$(".hero");
+  if(!host||$("#bc-ops-sec"))return;
+  var sec=E("section"); sec.id="bc-ops-sec";
+  sec.innerHTML='<div class="wrap"><div class="kick">Operasional</div>'
+   +'<h2>Asisten dan monitor, satu layar.</h2><div class="hr"></div>'
+   +'<div class="bc-ops">'
+   +'<div class="bc-card"><div class="bc-live"><i></i>AI ASSISTANT</div>'
+   +'<input class="bc-inp" id="bc-oa1" placeholder="Tujuan proyek, misal: aplikasi kasir untuk toko">'
+   +'<div class="bc-row"><select class="bc-sel" id="bc-oa2"><option>Web</option><option>Android</option><option>iOS</option><option>Sistem internal</option></select>'
+   +'<select class="bc-sel" id="bc-oa3"><option>Segera</option><option>1-2 bulan</option><option>Fleksibel</option></select></div>'
+   +'<textarea class="bc-ta" id="bc-oa4" placeholder="Fitur wajib, satu per baris"></textarea>'
+   +'<button class="btn solid" id="bc-oagen">Susun brief</button><div id="bc-oaout"></div></div>'
+   +'<div class="bc-card"><div class="bc-live"><i></i>LIVE MONITOR</div>'
+   +'<div class="bc-mini" id="bc-ops-mm"></div>'
+   +'<canvas id="bc-ops-spark" height="70" style="width:100%;height:70px;border:1px solid var(--line2);border-radius:10px"></canvas>'
+   +'<p class="bc-note">FPS, heap, dan waktu muat dibaca langsung dari peramban ini.</p></div>'
+   +'</div></div>';
+  host.insertAdjacentElement("afterend",sec);
+
+  $("#bc-oagen",sec).onclick=function(){
+    var g=$("#bc-oa1",sec).value.trim()||"(belum diisi)",pl=$("#bc-oa2",sec).value,t=$("#bc-oa3",sec).value;
+    var f=$("#bc-oa4",sec).value.split("\n").map(function(x){return x.trim()}).filter(Boolean);
+    var br="BRIEF PROYEK\n\nTujuan: "+g+"\nPlatform: "+pl+"\nTenggat: "+t+"\nFitur:\n"
+      +(f.length?f.map(function(x,i){return (i+1)+". "+x}).join("\n"):"1. (menyusul)")
+      +"\n\nKriteria terima: seluruh fitur berjalan di perangkat uji, tanpa galat konsol, source code diserahkan.";
+    $("#bc-oaout",sec).innerHTML='<div class="bc-code">'+br.replace(/</g,"&lt;")+'</div>'
+      +'<a class="btn ghost" href="'+WA+'?text='+encodeURIComponent(br)+'" target="_blank" rel="noopener">Kirim ke WhatsApp</a>';
+  };
+
+  var mm=$("#bc-ops-mm",sec);
+  [["fps","FPS"],["heap","Heap MB"],["dom","Node DOM"],["load","Muat ms"]].forEach(function(x){
+    mm.appendChild(E("div",null,'<b id="bc-o-'+x[0]+'">-</b><span>'+x[1]+'</span>'))});
+  var sp=$("#bc-ops-spark",sec),cx=sp.getContext("2d"),hist=[],raf=0,last=0,fr=0,live=false;
+  function loop(ts){
+    if(!live)return;
+    if(!last)last=ts; fr++;
+    if(ts-last>=400){
+      var fps=Math.round(fr*1000/(ts-last)); fr=0;last=ts;
+      hist.push(fps); if(hist.length>70)hist.shift();
+      $("#bc-o-fps",sec).textContent=fps;
+      $("#bc-o-heap",sec).textContent=performance.memory?(performance.memory.usedJSHeapSize/1048576).toFixed(1):"n/a";
+      $("#bc-o-dom",sec).textContent=D.getElementsByTagName("*").length;
+      var nv=performance.getEntriesByType("navigation")[0];
+      $("#bc-o-load",sec).textContent=nv?Math.round(nv.duration):"-";
+      var W=sp.width=sp.offsetWidth;
+      cx.clearRect(0,0,W,sp.height);
+      cx.strokeStyle="#00FF88";cx.lineWidth=1.5;cx.beginPath();
+      hist.forEach(function(v,i){var x=i/(hist.length-1||1)*W,y=sp.height-(Math.min(v,70)/70)*sp.height;
+        i?cx.lineTo(x,y):cx.moveTo(x,y)});
+      cx.stroke();
+    }
+    raf=requestAnimationFrame(loop);
+  }
+  new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting&&!live){live=true;last=0;fr=0;raf=requestAnimationFrame(loop)}
+  })},{threshold:.25}).observe(sec);
+}
+
 function boot(){
   var inFrame=window.self!==window.top;
   var ct=$(".ncta"); if(ct) ct.textContent="Start Project";
   if(inFrame)R.classList.add("bc-frame");
   try{net()}catch(e){}
+  try{enter()}catch(e){}
   try{stats()}catch(e){}
   try{cards()}catch(e){}
   if(!inFrame){try{dock()}catch(e){}}
   try{cost()}catch(e){}
   try{ril()}catch(e){}
+  if(!inFrame){try{ops()}catch(e){}}
   try{crumb()}catch(e){}
   if(!inFrame){try{pwa()}catch(e){}}
 }
