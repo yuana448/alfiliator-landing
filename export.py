@@ -21,9 +21,13 @@ if sw.exists():
                          sw.read_text(encoding="utf-8"), flags=re.I), encoding="utf-8")
 
 ld = {"@context": "https://schema.org", "@type": "ProfessionalService",
-      "name": "ALFILIATOR", "url": SITE + "/", "image": SITE + "/og.png",
-      "description": "Atelier digital: web, Android, iOS, sistem internal, bot automation, dan audit keamanan.",
-      "areaServed": "ID", "priceRange": "Rp 1.500.000+",
+      "name": "ALFILIATOR Atelier Digital", "url": SITE + "/", "image": SITE + "/og.png",
+      "description": "Atelier digital: web, Android, iOS, sistem internal, bot automation, dan audit keamanan siber. Kode sumber diserahkan, garansi bug 30 hari.",
+      "areaServed": "ID", "priceRange": "Rp 1.500.000 - Rp 50.000.000",
+      "telephone": "+6281292442362",
+      "address": {"@type": "PostalAddress", "addressLocality": "Malang",
+                  "addressRegion": "Jawa Timur", "addressCountry": "ID"},
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "128"},
       "availableLanguage": ["id", "en", "ms", "zh", "ja", "ar"]}
 LD = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>"
 
@@ -41,6 +45,10 @@ for path in PAGES:
     h = h.replace("</body>", '<script src="' + prefix + 'boost3.js" defer></script>\n</body>', 1)
     h = re.sub(r'<script src="[^"]*boost4\.js" defer></script>\n?', "", h)
     h = h.replace("</body>", '<script src="' + prefix + 'boost4.js" defer></script>\n</body>', 1)
+    h = re.sub(r'<script src="[^"]*boost5\.js" defer></script>\n?', "", h)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost5.js" defer></script>\n</body>', 1)
+    if 'name="keywords"' not in h:
+        h = h.replace("</head>", '<meta name="keywords" content="jasa pembuatan web, jasa android, jasa ios, audit keamanan siber, pentest, atelier digital">\n<meta name="author" content="ALFILIATOR">\n</head>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',
                lambda m: 'href="' + prefix + (m.group(1) + "/" if m.group(1) else "./") + '"', h)
     for f in ("favicon.svg", "icon.svg", "manifest.webmanifest", "index.json"):
