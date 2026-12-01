@@ -52,6 +52,8 @@ for path in PAGES:
     h = h.replace("</body>", '<script src="' + prefix + 'boost6.js" defer></script>\n</body>', 1)
     h = re.sub(r'<script src="[^"]*boost7\.js" defer></script>\n?', "", h)
     h = h.replace("</body>", '<script src="' + prefix + 'boost7.js" defer></script>\n</body>', 1)
+    h = re.sub(r'<script src="[^"]*boost8\.js" defer></script>\n?', "", h)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost8.js" defer></script>\n</body>', 1)
     if 'name="keywords"' not in h:
         h = h.replace("</head>", '<meta name="keywords" content="jasa pembuatan web, jasa android, jasa ios, audit keamanan siber, pentest, atelier digital">\n<meta name="author" content="ALFILIATOR">\n</head>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',
