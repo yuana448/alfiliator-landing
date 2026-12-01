@@ -1,4 +1,4 @@
-const CACHE='alf-20261201070115';
+const CACHE='alf-20261201070755';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
