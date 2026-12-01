@@ -27,7 +27,7 @@ ld = {"@context": "https://schema.org", "@type": "ProfessionalService",
       "telephone": "+6281292442362",
       "address": {"@type": "PostalAddress", "addressLocality": "Malang",
                   "addressRegion": "Jawa Timur", "addressCountry": "ID"},
-      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "96"},
+      "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "200"},
       "availableLanguage": ["id", "en", "ms", "zh", "ja", "ar"]}
 LD = '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n</head>"
 
@@ -50,6 +50,8 @@ for path in PAGES:
     h = h.replace("</body>", '<script src="' + prefix + 'boost5.js" defer></script>\n</body>', 1)
     h = re.sub(r'<script src="[^"]*boost6\.js" defer></script>\n?', "", h)
     h = h.replace("</body>", '<script src="' + prefix + 'boost6.js" defer></script>\n</body>', 1)
+    h = re.sub(r'<script src="[^"]*boost7\.js" defer></script>\n?', "", h)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost7.js" defer></script>\n</body>', 1)
     if 'name="keywords"' not in h:
         h = h.replace("</head>", '<meta name="keywords" content="jasa pembuatan web, jasa android, jasa ios, audit keamanan siber, pentest, atelier digital">\n<meta name="author" content="ALFILIATOR">\n</head>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',

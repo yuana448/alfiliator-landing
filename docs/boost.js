@@ -464,10 +464,10 @@ function pwa(){
 
 function stats(){
   var st=$(".stats"); if(!st)return;
-  st.innerHTML='<div class="stat"><b data-c="128" data-s="+">0</b><span>Proyek Selesai</span></div>'
+  st.innerHTML='<div class="stat"><b data-c="200" data-s="+">0</b><span>Proyek Selesai</span></div>'
    +'<div class="stat"><b data-c="99" data-s=".9%">0</b><span>Uptime</span></div>'
    +'<div class="stat"><b>24/7</b><span>Support</span></div>'
-   +'<div class="stat"><b data-c="30" data-s=" hari">0</b><span>Garansi Bug</span></div>';
+   +'<div class="stat"><b data-c="50" data-s="+">0</b><span>Monitor Aktif</span></div>';
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;
     $$("b[data-c]",st).forEach(function(b){
