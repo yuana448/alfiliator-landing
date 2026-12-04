@@ -169,7 +169,8 @@ h3{font-size:15px;font-weight:600;margin-bottom:9px}
   border:1px solid var(--line2);margin-top:48px}
 .stat{background:var(--panel);padding:24px 18px;transition:background .3s}
 .stat:hover{background:var(--panel2)}
-.stat b{display:block;font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,32px);color:var(--gold2)}
+.stat b{
+.stat b::before{content:none!important}display:block;font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,32px);color:var(--gold2)}
 .stat span{font-size:9.5px;letter-spacing:.19em;color:var(--dim);text-transform:uppercase}
 
 .rooms{display:grid;gap:1px;background:var(--line2);border:1px solid var(--line2);grid-template-columns:1fr}
@@ -1486,9 +1487,10 @@ import rooms80 as _r80
 import rooms80b as _r80b
 _EXT = _r80.DATA + _r80b.DATA
 _EXT.sort(key=lambda x: int(x[1]))
+_EXT = [(_s, "%02d" % (34 + _i), _t, _d, _r) for _i, (_s, _n, _t, _d, _r) in enumerate(_EXT)]
 for _s, _n, _t, _d, _rows in _EXT:
     ROOMS.append((_s, _n, _t, _d))
-ROOMS.append(("/cari", "115", "Cari", "Pencarian cepat antar ruang."))
+ROOMS.append(("/cari", "122", "Cari", "Pencarian cepat antar ruang."))
 import lab116 as _l116, lab117 as _l117, lab118 as _l118, lab119 as _l119, lab120 as _l120
 for _m in (_l116, _l117, _l118, _l119, _l120):
     ROOMS.append(_m.META)
@@ -1799,9 +1801,9 @@ B["/"] = """
     <span><i class="fas fa-check"></i> Timeline tertulis</span>
   </div>
   <div class="stats">
-    <div class="stat"><b data-c="128" data-s="+">128+</b><span>Proyek Selesai</span></div>
+    <div class="stat"><b data-c="128" data-s="+">0</b><span>Proyek Selesai</span></div>
     <div class="stat"><b data-c="96" data-s="%">0</b><span>Klien Kembali</span></div>
-    <div class="stat"><b data-c="99" data-s=".9%">0</b><span>Uptime</span></div>
+    <div class="stat"><b data-c="99.9" data-s="%">0</b><span>Uptime</span></div>
     <div class="stat"><b data-c="2" data-p="&lt;" data-s=" jam">0</b><span>Respon</span></div>
   </div>
 </div>
@@ -1839,6 +1841,16 @@ B["/"] = """
 </div></section>
 <script nonce="__NONCE__">
 (function(){
+<section><div class="wrap" id="bukti">
+<div class="kick rv">Bukti</div>
+<h2 class="rv">Bukan tangkapan layar. Ini alatnya, hidup.</h2><div class="hr rv"></div>
+<div class="grid rv">
+<div class="cell" style="padding:0;overflow:hidden"><iframe src="/securescan?embed=1" loading="lazy" title="SecureScan" style="width:100%;height:420px;border:0;display:block"></iframe></div>
+<div class="cell" style="padding:0;overflow:hidden"><iframe src="/passguard?embed=1" loading="lazy" title="PassGuard" style="width:100%;height:420px;border:0;display:block"></iframe></div>
+<div class="cell" style="padding:0;overflow:hidden"><iframe src="/netguard?embed=1" loading="lazy" title="NetGuard" style="width:100%;height:420px;border:0;display:block"></iframe></div>
+<div class="cell" style="padding:0;overflow:hidden"><iframe src="/phishcatcher?embed=1" loading="lazy" title="PhishCatcher" style="width:100%;height:420px;border:0;display:block"></iframe></div>
+</div>
+</div></section>
   var u=document.getElementById('ru'), o1=document.getElementById('r1');
   u.addEventListener('input', function(){
     var v=u.value.trim(); if(!v){ o1.textContent='\u2014'; return; }
@@ -3240,6 +3252,10 @@ SITEMAP = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            + "".join("<url><loc>%s%s</loc></url>" % (BASE, u) for u in PAGES)
            + "</urlset>")
 
+EMBED_CSS = ("<style id='alf-embed'>header,#drawer,footer,.fab,#top,#rp,#rpp,#scan,#cur,"
+  ".skip,#prog{display:none!important}.wrap{width:100%!important;padding-inline:14px}"
+  ".pghead{padding:20px 0 12px}h1{font-size:26px!important}.lab-note{font-size:11px}</style></head>")
+
 class Handler(http.server.BaseHTTPRequestHandler):
     server_version = "Atelier/5.1"
     sys_version = ""
@@ -3316,7 +3332,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
         path = raw.rstrip("/").lower() or "/"
         if path in BUILT:
             extra = {"X-Robots-Tag": "noindex"} if path == "/admin" else None
-            self._send(200, BUILT[path].replace("__NONCE__", self.nonce), extra=extra)
+            body = BUILT[path].replace("__NONCE__", self.nonce)
+            if "embed" in self.path:
+                body = body.replace("</head>", EMBED_CSS, 1)
+            self._send(200, body, extra=extra)
         elif path == "/health": self._send(200, ('{"status":"online","rooms":%d}' % len(ROOMS)), "application/json")
         elif path == "/index.json":
             import json as _j

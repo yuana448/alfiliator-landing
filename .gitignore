@@ -7,3 +7,5 @@ __pycache__/
 .server.pid
 server.log
 _backup_*/
+
+kunci-privat.txt
