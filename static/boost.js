@@ -551,7 +551,7 @@ function ops(){
    +'<textarea class="bc-ta" id="bc-oa4" placeholder="Fitur wajib, satu per baris"></textarea>'
    +'<button class="btn solid" id="bc-oagen">Susun brief</button><div id="bc-oaout"></div></div>'
    +'<div class="bc-card"><div class="bc-live"><i></i>LIVE MONITOR</div>'
-   +'<div class="bc-mini" id="bc-ops-mm"></div>'
+   +'<div class="bc-mini" id="bc-ops-mm" aria-live="polite"></div>'
    +'<canvas id="bc-ops-spark" height="70" style="width:100%;height:70px;border:1px solid var(--line2);border-radius:10px"></canvas>'
    +'<p class="bc-note">FPS, heap, dan waktu muat dibaca langsung dari peramban ini.</p></div>'
    +'</div></div>';
@@ -609,7 +609,6 @@ function boot(){
   try{ril()}catch(e){}
   if(!inFrame){try{ops()}catch(e){}}
   try{crumb()}catch(e){}
-  if(!inFrame){try{pwa()}catch(e){}}
 }
 if(D.readyState==="loading")D.addEventListener("DOMContentLoaded",boot);else boot();
 })();

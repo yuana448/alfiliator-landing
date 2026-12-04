@@ -13,6 +13,21 @@ out.mkdir(parents=True, exist_ok=True)
 for f in pathlib.Path("static").iterdir():
     shutil.copy(f, out / f.name)
 
+_parts = []
+for _i in range(1, 20):
+    _f = pathlib.Path("static/boost%s.js" % ("" if _i == 1 else _i))
+    if _f.exists():
+        _parts.append(_f.read_text(encoding="utf-8"))
+_b = "\n;\n".join(_parts)
+for _n in ("boost.js", "boost6.js", "boost7.js", "boost8.js"):
+    _b = _b.replace("/^(.*\\/)" + _n.replace(".", "\\.") + "/", "/^(.*\\/)boost-all\\.js/")
+(out / "boost-all.js").write_text(_b, encoding="utf-8")
+for _i in range(2, 20):
+    _g = out / ("boost%s.js" % _i)
+    if _g.exists():
+        _g.unlink()
+(out / "boost.js").unlink(missing_ok=True)
+
 stamp = datetime.datetime.now().strftime("%Y%m%d%H%M%S")
 sw = out / "sw.js"
 if sw.exists():
@@ -36,24 +51,9 @@ for path in PAGES:
     prefix = "../" * (1 if slug else 0)
     h = BUILT[path]
     h = re.sub(r'<link rel="stylesheet" href="[^"]*boost\.css">\n?', "", h)
-    h = re.sub(r'<script src="[^"]*boost\.js" defer></script>\n?', "", h)
     h = h.replace("</head>", '<link rel="stylesheet" href="' + prefix + 'boost.css">\n</head>', 1)
+    h = h.replace("</body>", '<script src="' + prefix + 'boost-all.js" defer></script>\n</body>', 1)
     h = h.replace("</head>", '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap">\n</head>', 1)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost2\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost2.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost3\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost3.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost4\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost4.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost5\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost5.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost6\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost6.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost7\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost7.js" defer></script>\n</body>', 1)
-    h = re.sub(r'<script src="[^"]*boost8\.js" defer></script>\n?', "", h)
-    h = h.replace("</body>", '<script src="' + prefix + 'boost8.js" defer></script>\n</body>', 1)
     if 'name="keywords"' not in h:
         h = h.replace("</head>", '<meta name="keywords" content="jasa pembuatan web, jasa android, jasa ios, audit keamanan siber, pentest, atelier digital">\n<meta name="author" content="ALFILIATOR">\n</head>', 1)
     h = re.sub(r'href="/([a-z0-9\-]*)("|/)',

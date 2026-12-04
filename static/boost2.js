@@ -71,15 +71,21 @@ function mk(n){P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random(
   vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:1+Math.random()*1.8,
   a:Math.random()*6.283,c:GLYPH.charAt((Math.random()*GLYPH.length)|0)})}
 
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;
+var DPR=Math.min(1.5,devicePixelRatio||1);
+function size(){W=cv.width=innerWidth*DPR;H=cv.height=innerHeight*DPR;
+  cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
   mk(mode==="konstelasi"?26:mode==="hujan"?40:mode==="sirkuit"?34:46)}
 
-function loop(){
-  if(!ctx)return;
+var lastT=0;
+function loop(ts){
+  raf=requestAnimationFrame(loop);
+  if(ts-lastT<32)return;
+  lastT=ts;
+  ctx.setTransform(1,0,0,1,0,0);ctx.scale(DPR,DPR);
+  W=innerWidth;H=innerHeight;
   ctx.clearRect(0,0,W,H);
   (NET[mode]||NET.neural)(gold(),API);
   ctx.globalAlpha=1;
-  raf=requestAnimationFrame(loop);
 }
 
 function start(){
