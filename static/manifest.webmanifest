@@ -1,1 +1,20 @@
-{"name":"ALFILIATOR","short_name":"ALFILIATOR","start_url":"/","display":"standalone","background_color":"#07070a","theme_color":"#07070a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{
+  "id": "/alfiliator-landing/",
+  "name": "ALFILIATOR — Atelier Digital",
+  "short_name": "ALFILIATOR",
+  "description": "Web, Android, iOS, sistem internal, bot automation, dan audit keamanan. Source code diserahkan.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
+  "background_color": "#050807",
+  "theme_color": "#050807",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["business", "productivity"],
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}

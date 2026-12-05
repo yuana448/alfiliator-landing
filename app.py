@@ -811,7 +811,7 @@ JS = r"""
 
 
   if('serviceWorker' in navigator && location.protocol==='https:'){
-    addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); });
+    addEventListener('load', function(){ navigator.serviceWorker.register((location.pathname.replace(/[^/]*$/,'')||'/')+'sw.js').catch(function(){}); });
   }
 
   (function(){
