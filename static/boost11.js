@@ -54,6 +54,7 @@ var CY={
       web(c,cx+Math.sin(A.t+l)*40,cy+Math.cos(A.t+l)*20,g,12,A.t*(l?-1:1)*.4,.03)}}};
 
 /* ---------- pembayaran kripto ---------- */
+var DEF={BTC:"bc1qhlvg8j80vp74lda6e8guch20v4jqs9jmccskg7"};
 var KOIN=[["BTC","Bitcoin","bc1q..."],["ETH","Ethereum","0x..."],["USDT","USDT TRC20","T..."],["SOL","Solana","..."],["IDR","Transfer bank","Nomor rekening"]];
 function rp(v){return "Rp "+Math.round(v).toLocaleString("id-ID")}
 function bayar(){
@@ -80,7 +81,7 @@ function bayar(){
     b.onclick=function(){coin=k[0];$$("#bc-coin button",sec).forEach(function(x){
       x.setAttribute("aria-pressed",String(x===b))});load()};chip.appendChild(b)});
   function load(){
-    $("#bc-addr",sec).value=L.getItem("alf.wallet."+coin)||"";
+    $("#bc-addr",sec).value=L.getItem("alf.wallet."+coin)||DEF[coin]||"";
     $("#bc-addr",sec).placeholder=KOIN.filter(function(k){return k[0]===coin})[0][2];
     $("#bc-qrbox",sec).innerHTML='<p class="bc-note">Alamat tersimpan per koin.</p>';
   }
