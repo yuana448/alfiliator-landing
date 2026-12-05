@@ -57,8 +57,12 @@ var CY={
 var DEF={BTC:"bc1qhlvg8j80vp74lda6e8guch20v4jqs9jmccskg7"};
 var KOIN=[["BTC","Bitcoin","bc1q..."],["ETH","Ethereum","0x..."],["USDT","USDT TRC20","T..."],["SOL","Solana","..."],["IDR","Transfer bank","Nomor rekening"]];
 function rp(v){return "Rp "+Math.round(v).toLocaleString("id-ID")}
+function kurs(){return +(L.getItem("alf.rate")||16300)}
+function btcRate(){return +(L.getItem("alf.btc")||1600000000)}
+function rp(v){return "Rp "+Math.round(v).toLocaleString("id-ID")}
+function us(v){return "$"+Math.round(v/kurs()).toLocaleString("en-US")}
 function bayar(){
-  var host=$("#bc-calc-sec")||$(".hero"); if(!host||$("#bc-pay"))return;
+  var host=$(".hero"); if(!host||$("#bc-pay"))return;
   var sec=E("section");sec.id="bc-pay";
   sec.innerHTML='<div class="wrap"><div class="kick">Pembayaran</div>'
    +'<h2>Bayar dengan kripto atau bank.</h2><div class="hr"></div>'
@@ -67,9 +71,12 @@ function bayar(){
    +'<div class="bc-pick" id="bc-coin"></div>'
    +'<div class="bc-lab" style="margin-top:14px"><span>Alamat tujuan</span></div>'
    +'<input class="bc-inp" id="bc-addr" placeholder="Isi alamat">'
-   +'<div class="bc-lab"><span>Jumlah</span></div>'
-   +'<div class="bc-row"><input class="bc-inp" id="bc-amt" placeholder="0.0000">'
-   +'<input class="bc-inp" id="bc-idr" placeholder="Rp"></div>'
+   +'<div class="bc-lab"><span>Nominal cepat</span></div>'
+   +'<div class="bc-pick" id="bc-pre"></div>'
+   +'<div class="bc-row"><input class="bc-inp" id="bc-idr" placeholder="Rp">'
+   +'<input class="bc-inp" id="bc-usd" placeholder="$"></div>'
+   +'<div class="bc-lab"><span>Kurs BTC (Rp per BTC)</span></div>'
+   +'<input class="bc-inp" id="bc-br" inputmode="numeric">'
    +'<button class="btn solid" id="bc-qr">Buat kode bayar</button>'
    +'<a class="btn ghost" id="bc-konf" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>'
    +'</div><div class="bc-card"><div class="bc-live"><i></i>KODE</div>'
@@ -80,33 +87,54 @@ function bayar(){
   KOIN.forEach(function(k){var b=E("button",{"data-k":k[0]},k[1]);
     b.onclick=function(){coin=k[0];$$("#bc-coin button",sec).forEach(function(x){
       x.setAttribute("aria-pressed",String(x===b))});load()};chip.appendChild(b)});
+  [["Landing",1750000],["Profil",6500000],["Toko",8500000]].forEach(function(x){
+    var b=E("button",null,x[0]+"<br><small>"+rp(x[1])+" · "+us(x[1])+"</small>");
+    b.onclick=function(){$("#bc-idr",sec).value=x[1];sync("idr")};$("#bc-pre",sec).appendChild(b)});
+  function amt(){
+    var idr=+($("#bc-idr",sec).value.replace(/\D/g,""))||0;
+    if(!idr)return 0;
+    if(coin==="BTC")return idr/btcRate();
+    if(coin==="ETH")return idr/(btcRate()/12);
+    if(coin==="SOL")return idr/(btcRate()/130);
+    return idr/kurs();
+  }
+  function fmt(v){return v?v.toFixed(coin==="USDT"?2:8):""}
+  function sync(from){
+    var idr=+($("#bc-idr",sec).value.replace(/\D/g,""))||0;
+    var dol=+($("#bc-usd",sec).value.replace(/[^\d.]/g,""))||0;
+    if(from==="idr")$("#bc-usd",sec).value=idr?Math.round(idr/kurs()):"";
+    if(from==="usd"){$("#bc-idr",sec).value=dol?Math.round(dol*kurs()):"";idr=dol*kurs()}
+    var t=$("#bc-tot2",sec);
+    if(!t){t=E("div",{"class":"bc-sub",id:"bc-tot2"});$("#bc-qr",sec).before(t)}
+    t.textContent=idr?("≈ "+fmt(amt())+" "+coin):"";
+    $("#bc-konf",sec).href="https://wa.me/6281292442362?text="+encodeURIComponent(
+      "Halo ALFILIATOR, saya bayar "+rp(idr)+" ("+us(idr)+") pakai "+coin);
+  }
   function load(){
     $("#bc-addr",sec).value=L.getItem("alf.wallet."+coin)||DEF[coin]||"";
-    $("#bc-addr",sec).placeholder=KOIN.filter(function(k){return k[0]===coin})[0][2];
+    $("#bc-addr",sec).placeholder=(KOIN.filter(function(k){return k[0]===coin})[0]||[0,0,"Alamat"])[2];
     $("#bc-qrbox",sec).innerHTML='<p class="bc-note">Alamat tersimpan per koin.</p>';
+    sync("idr");
   }
-  $("#bc-addr",sec).addEventListener("input",function(){
-    L.setItem("alf.wallet."+coin,this.value.trim())});
+  $("#bc-addr",sec).addEventListener("input",function(){L.setItem("alf.wallet."+coin,this.value.trim())});
+  $("#bc-idr",sec).addEventListener("input",function(){sync("idr")});
+  $("#bc-usd",sec).addEventListener("input",function(){sync("usd")});
+  var br=$("#bc-br",sec);br.value=btcRate();
+  br.addEventListener("input",function(){var v=+br.value.replace(/\D/g,"");
+    if(v>0){L.setItem("alf.btc",v);sync("idr")}});
   $("#bc-qr",sec).onclick=function(){
-    var ad=$("#bc-addr",sec).value.trim(),am=$("#bc-amt",sec).value.trim();
+    var ad=$("#bc-addr",sec).value.trim(),a2=amt();
     if(!ad){$("#bc-qrbox",sec).innerHTML='<p class="bc-note">Alamat masih kosong.</p>';return}
-    var uri=coin==="BTC"?("bitcoin:"+ad+(am?"?amount="+am:""))
-      :coin==="ETH"?("ethereum:"+ad+(am?"?value="+Math.round(am*1e18):""))
-      :coin==="SOL"?("solana:"+ad+(am?"?amount="+am:"")):ad;
+    var v=fmt(a2);
+    var uri=coin==="BTC"?("bitcoin:"+ad+(v?"?amount="+v:""))
+      :coin==="ETH"?("ethereum:"+ad+(v?"?value="+Math.round(a2*1e18):""))
+      :coin==="SOL"?("solana:"+ad+(v?"?amount="+v:"")):ad;
     $("#bc-qrbox",sec).innerHTML='<img class="bc-qrimg" alt="QR bayar" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='
-      +encodeURIComponent(uri)+'"><div class="bc-code">'+ad+'</div>'
-      +'<button class="btn ghost" id="bc-copy">Salin alamat</button>';
+      +encodeURIComponent(uri)+'"><div class="bc-code">'+ad
+      +(v?'\n'+v+' '+coin:'')+'</div><button class="btn ghost" id="bc-copy">Salin alamat</button>';
     $("#bc-copy",sec).onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(ad)};
-    $("#bc-konf",sec).href="https://wa.me/6281292442362?text="+encodeURIComponent(
-      "Halo ALFILIATOR, saya sudah bayar "+am+" "+coin+" ke "+ad);
   };
   load();
-  var cp=$("#bc-calc-sec .bc-out");
-  if(cp&&!cp.querySelector("#bc-bayar")){
-    var bb=E("button",{"class":"btn ghost",id:"bc-bayar"},"Bayar sekarang");
-    bb.onclick=function(){sec.scrollIntoView({behavior:"smooth"})};
-    cp.appendChild(bb);
-  }
 }
 
 /* ---------- panel keamanan ---------- */
