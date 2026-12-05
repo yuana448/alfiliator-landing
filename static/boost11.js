@@ -70,7 +70,7 @@ function bayar(){
    +'<div class="bc-live"><i></i>TUJUAN BAYAR</div>'
    +'<div class="bc-pick" id="bc-coin"></div>'
    +'<div class="bc-lab" style="margin-top:14px"><span>Alamat tujuan</span></div>'
-   +'<input class="bc-inp" id="bc-addr" placeholder="Isi alamat">'
+   +'<input class="bc-inp" id="bc-addr" placeholder="Isi alamat" autocomplete="off" spellcheck="false" maxlength="64">'
    +'<div class="bc-lab"><span>Nominal cepat</span></div>'
    +'<div class="bc-pick" id="bc-pre"></div>'
    +'<div class="bc-row"><input class="bc-inp" id="bc-idr" placeholder="Rp">'
@@ -134,6 +134,11 @@ function bayar(){
       +(v?'\n'+v+' '+coin:'')+'</div><button class="btn ghost" id="bc-copy">Salin alamat</button>';
     $("#bc-copy",sec).onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(ad)};
   };
+  fetch(location.pathname.replace(/[^/]*$/,"")+"wallet.json")
+    .then(function(r){return r.json()}).then(function(w){
+      Object.keys(w).forEach(function(k){if(w[k]&&!L.getItem("alf.wallet."+k))DEF[k]=w[k]});
+      load();
+    }).catch(function(){});
   load();
 }
 

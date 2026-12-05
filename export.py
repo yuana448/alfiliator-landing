@@ -52,6 +52,7 @@ for path in PAGES:
     h = BUILT[path]
     h = re.sub(r'<link rel="stylesheet" href="[^"]*boost\.css">\n?', "", h)
     h = h.replace("</head>", '<link rel="stylesheet" href="' + prefix + 'boost.css">\n</head>', 1)
+    h = h.replace("</head>", '<meta http-equiv="Content-Security-Policy" content="default-src \'self\'; script-src \'self\' \'unsafe-inline\' https://cdnjs.cloudflare.com https://cdn.jsdelivr.net; style-src \'self\' \'unsafe-inline\' https://fonts.googleapis.com; font-src \'self\' https://fonts.gstatic.com; img-src \'self\' data: https://api.qrserver.com; connect-src \'self\' https://api.venice.ai; frame-src \'self\'; base-uri \'self\'">\n</head>', 1)
     h = h.replace("</body>", '<script src="' + prefix + 'boost-all.js" defer></script>\n</body>', 1)
     h = h.replace("</head>", '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap">\n</head>', 1)
     if 'name="keywords"' not in h:

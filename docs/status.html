@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Status</title>
+<style>body{background:#050807;color:#fff;font:13px monospace;padding:18px}
+pre{white-space:pre-wrap}.ok{color:#00FF88}.no{color:#FF6B5F}</style></head>
+<body><h3>Status bundel</h3><pre id="o">memuat…</pre>
+<script>
+var er=[];window.onerror=function(m,s,l,c){er.push(m+" @"+l+":"+c)};
+setTimeout(function(){
+ var r=[["bundel",document.documentElement.hasAttribute("data-b11")],
+  ["dock",!!document.getElementById("bc-dock")],
+  ["bagian bayar",!!document.getElementById("bc-pay")],
+  ["alamat BTC",(document.getElementById("bc-addr")||{}).value||"(kosong)"],
+  ["jumlah animasi",(window.__bcNetNames||[]).length],
+  ["skrip di halaman",document.scripts.length]];
+ var o=document.getElementById("o");
+ o.textContent=r.map(function(x){
+   var t=(x[0]==="jumlah animasi")?(x[1]>=68?"OK ":"SEDIKIT "):(x[1]?"OK ":"GAGAL ");
+   return t+x[0]+": "+x[1]}).join("\n");
+ if(er.length)o.textContent+="\n\nGALAT:\n"+er.join("\n");
+ o.className=(r[0][1]&&r[1][1]&&r[2][1]&&r[4][1]>=68&&!er.length)?"ok":"no";
+},1600);
+</script>
+<script src="boost-all.js" defer></script></body></html>
