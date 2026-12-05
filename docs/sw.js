@@ -1,4 +1,4 @@
-const CACHE='alf-20261205213453';
+const CACHE='alf-20261205213740';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','offline.html'])).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{
